@@ -1564,7 +1564,9 @@ for (const card of document.querySelectorAll('.cal .jor.done')) {
   h2.textContent = '🔮 Clasificación final proxectada';
   const sub = document.createElement('p');
   sub.textContent = 'Puntos actuais máis os puntos esperados dos partidos restantes segundo a previsión por medias (centro do campo neutralizado co bonus de casa); GF e GC proxectados co xG';
-  head.append(h2, sub);
+  const note = document.createElement('p');
+  note.textContent = 'Proxección orientativa baseada en resultados ficticios: só ten en conta as estatísticas ata agora, e non as estratexias nin a aleatoriedade do xogo.';
+  head.append(h2, sub, note);
   const tbl = document.createElement('table');
   tbl.innerHTML = '<thead><tr><th scope="col" style="text-align:center">Pos.</th><th scope="col">Equipo</th>' +
     '<th scope="col">Puntos actuais</th><th scope="col">Puntos restantes</th><th scope="col">Puntos finais</th>' +
