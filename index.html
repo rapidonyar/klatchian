@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="gl-ES">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Klatchian Foreign Legion F.C. · Estatísticas</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23064757'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='white' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E"/>
+<style>
+:root {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --ink: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --accent: #047857;
+  --accent-dark: #064e3b;
+  --accent-light: #ecfdf5;
+  --accent-mid: #10b981;
+  --blue: #1d4ed8;
+  --orange: #c2410c;
+  --purple: #7e22ce;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.07), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+  --radius: 16px;
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; padding-bottom: 48px; -webkit-font-smoothing: antialiased; }
+
+main {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: clamp(14px, 3vw, 32px);
+  display: grid;
+  gap: 20px;
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(18px, 2.5vw, 28px);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+  transition: box-shadow 0.2s ease;
+}
+.card:hover { box-shadow: var(--shadow-md); }
+
+/* Hero Header */
+header.card {
+  background: linear-gradient(135deg, #064e3b 0%, #047857 60%, #0d9488 100%);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 10px 25px -5px rgba(4, 120, 87, 0.25);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  position: relative;
+  overflow: hidden;
+}
+header.card::after {
+  content: "";
+  position: absolute;
+  right: -40px;
+  top: -60px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-content { flex: 1 1 420px; z-index: 1; }
+.hero-switch {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(4px);
+  transition: transform .15s ease, background .15s ease;
+}
+.hero-switch img { width: 32px; height: 32px; object-fit: contain; display: block; }
+.hero-switch:hover { background: rgba(255, 255, 255, 0.26); transform: translateY(-2px); }
+.hero-switch:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
+.next-match {
+  display: block;
+  margin-top: 14px;
+  max-width: 100%;
+  padding: 10px 16px;
+  text-align: left;
+  font: inherit;
+  color: #ffffff;
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(110, 231, 183, 0.4);
+  border-radius: 12px;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background .15s ease, border-color .15s ease;
+}
+.next-match:hover { background: rgba(16, 185, 129, 0.3); }
+.next-match:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
+.next-match[aria-pressed="true"] { background: rgba(16, 185, 129, 0.38); border-color: #6ee7b7; }
+.next-match .nm-label {
+  display: block;
+  color: #a7f3d0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.next-match .nm-teams { display: block; margin-top: 3px; font-size: 1.02rem; font-weight: 500; }
+.next-match .nm-teams strong { font-weight: 800; }
+.next-match .prob { display: none; position: relative; align-items: center; gap: 8px; margin-top: 9px; padding: 5px 10px; background: rgba(6, 78, 59, 0.4); border: 1px solid rgba(110, 231, 183, 0.3); border-radius: 8px; }
+.next-match .prob .xg-home { color: #7dd3fc; }
+.next-match .prob .xg-away { color: #fca5a5; }
+.next-match[aria-pressed="true"] .prob { display: flex; }
+.next-match .prob-bar { display: flex; flex: 1; min-width: 130px; height: 8px; border-radius: 999px; overflow: hidden; background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.25); }
+.next-match .prob-bar span { display: block; height: 100%; }
+.next-match .prob-bar .p1 { background: #1f9bd8; }
+.next-match .prob-bar .px { background: #cbd5e1; }
+.next-match .prob-bar .p2 { background: #d93a36; }
+.next-match .prob:hover .prob-tip { opacity: 1; }
+.hero-logo-initials { display:grid; place-items:center; font-weight:800; font-size:1.35rem; color:#064e3b; background:rgba(255,255,255,.92); border-radius:14px; }
+.hero-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 6px;
+}
+.hero-logo-link {
+  display: inline-flex;
+  flex: none;
+  border-radius: 12px;
+  line-height: 0;
+  transition: transform .15s ease, background .15s ease;
+}
+.hero-logo-link:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.18); }
+.hero-logo-link:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
+.hero-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 4px;
+  backdrop-filter: blur(4px);
+  object-fit: contain;
+}
+.kicker {
+  color: #a7f3d0;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+h1 {
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 2px 0 0;
+  letter-spacing: -0.02em;
+}
+header.card p {
+  color: #ecfdf5;
+  margin: 8px 0 0;
+  font-size: 0.96rem;
+  opacity: 0.92;
+}
+#status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 6px 14px;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #ffffff;
+}
+#status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 8px #34d399;
+}
+
+/* Section Headers */
+.sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 14px;
+}
+h2 {
+  font-size: 1.2rem;
+  font-weight: 750;
+  margin: 0;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+p { margin: 4px 0; color: var(--muted); font-size: 0.92rem; }
+
+/* Controls & Pills */
+.controls {
+  display: grid;
+  gap: 18px;
+  background: var(--surface);
+}
+.controls fieldset {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 0;
+  background: var(--surface-alt);
+}
+.controls legend {
+  padding: 0 8px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.filter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.quick-btns { display: flex; gap: 6px; }
+.btn-mini {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-mini:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-light);
+}
+
+.team-options, .metric-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.team-options label, .metric-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.15s ease;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+}
+.team-options label:hover, .metric-options label:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.team-options label:has(input:checked),
+.metric-options label:has(input:checked) {
+  background: var(--accent-light);
+  border-color: var(--accent);
+  color: var(--accent-dark);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  cursor: pointer;
+}
+
+/* Focus */
+:focus-visible { outline: 3px solid var(--accent-mid); outline-offset: 2px; }
+
+/* Charts */
+#compare { display: grid; gap: 20px; }
+.trend {
+  display: block;
+  width: 100%;
+  height: 250px;
+  margin-top: 14px;
+  overflow: visible;
+}
+.trend text { fill: var(--muted); font: 500 12px system-ui, sans-serif; }
+.trend .grid { stroke: #cbd5e1; stroke-dasharray: 3 4; }
+.trend .series { stroke: var(--accent); stroke-width: 3; fill: none; transition: opacity 0.2s; }
+.trend .point {
+  fill: var(--accent);
+  stroke: #ffffff;
+  stroke-width: 2;
+  cursor: pointer;
+  transition: r 0.15s ease, transform 0.15s ease;
+}
+.trend .point:hover { r: 6.5; }
+.trend .mid { --accent: var(--blue); }
+.trend .attack { --accent: var(--orange); }
+.trend .defense { --accent: var(--purple); stroke-dasharray: 6 3; }
+.trend .point.defense { stroke: #ffffff; stroke-width: 1.5; }
+.trend .club { stroke: var(--club); stroke-dasharray: var(--dash); }
+.trend .club-point { fill: var(--club); stroke: #ffffff; stroke-width: 2; }
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  list-style: none;
+  padding: 10px 14px;
+  margin: 8px 0;
+  background: var(--surface-alt);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.legend li { position: relative; display: inline-flex; align-items: center; }
+.legend li::after {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: calc(50% - 3.5px);
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+.legend li.mid::after { background: var(--blue); border-radius: 1px; }
+.legend li.attack::after { background: var(--orange); border-radius: 0; transform: rotate(45deg); }
+.legend li.defense::after { background: var(--purple); clip-path: polygon(50% 0, 100% 100%, 0 100%); border-radius: 0; }
+.legend li::before {
+  content: "";
+  display: inline-block;
+  width: 25px;
+  border-top: 3px solid var(--accent);
+  margin-right: 8px;
+}
+.legend li.mid::before { border-color: var(--blue); }
+.legend li.attack::before { border-color: var(--orange); }
+.legend li.defense::before { border-color: var(--purple); border-top-style: dashed; }
+.legend li.club::before { border-color: var(--club); border-top-style: var(--line); }
+.legend li.club::after { display: none; }
+
+/* Tables */
+.scroll { overflow-x: auto; max-width: 100%; }
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.92rem;
+}
+caption { text-align: left; color: var(--muted); padding: 0 0 10px; font-size: 0.85rem; }
+th, td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+}
+thead th {
+  background: var(--surface-alt);
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-top: 1px solid var(--border);
+  border-bottom: 2px solid var(--border);
+}
+thead th:first-child { border-top-left-radius: 10px; }
+thead th:last-child { border-top-right-radius: 10px; }
+th:first-child, td:nth-child(2), thead th:nth-child(2) { text-align: left; }
+tbody tr { transition: background-color 0.15s; }
+tbody tr:hover { background-color: #f8fafc; }
+tbody th { white-space: nowrap; font-weight: 600; }
+
+/* Standings Badges */
+section[aria-labelledby=cl-t] td:first-child { text-align: center; width: 48px; }
+.pos-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 0.82rem;
+  background: var(--surface-alt);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+.pos-1 { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
+.pos-2 { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+.pos-3 { background: #ffedd5; color: #9a3412; border-color: #fdba74; }
+.pts-cell {
+  font-weight: 800;
+  color: var(--accent-dark);
+  background: rgba(236, 253, 245, 0.45);
+}
+.dg-pos { color: #059669; font-weight: 600; }
+.dg-neg { color: #dc2626; font-weight: 600; }
+
+/* Selected Team Highlighting */
+[data-t] { transition: color 0.15s; }
+[data-t].sel {
+  font-weight: 800;
+  color: var(--accent);
+  background: var(--accent-light);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+/* Calendar Grid */
+.cal {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+.jor {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  background: var(--surface);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.jor:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.jor.done {
+  background: linear-gradient(to bottom, #f0fdf4 0%, #ffffff 38%);
+  border-color: #bbf7d0;
+}
+.jor h3 {
+  margin: 0 0 10px;
+  font-size: 0.98rem;
+  font-weight: 750;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--ink);
+}
+.jor h3 small {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.78rem;
+  background: rgba(255,255,255,0.8);
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+.jor ul { list-style: none; margin: 0; padding: 0; }
+.jor li {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 4px;
+  border-top: 1px solid #f1f5f9;
+  font-size: 0.88rem;
+}
+.jor li:first-child { border-top: none; }
+.jor li .h { text-align: right; }
+.jor li .a { text-align: left; }
+.jor li b {
+  font-variant-numeric: tabular-nums;
+  background: var(--accent-dark);
+  color: #ffffff;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+  min-width: 48px;
+  text-align: center;
+}
+.jor li .np {
+  color: var(--muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  min-width: 48px;
+  text-align: center;
+}
+
+
+/* Jornada stats (click a played round in the calendar) */
+.jor.done[data-jornada] { cursor: pointer; }
+.jor.done[data-jornada]:focus-visible { outline: 3px solid var(--accent-mid); outline-offset: 2px; }
+.jor.selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-light), var(--shadow-md); }
+.jor-stats { margin-top: 12px; border-top: 1px solid #bbf7d0; padding-top: 10px; }
+.jor-stats h4 { margin: 0 0 8px; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-dark); }
+.jor.selected > ul { display: none; }
+.jor-stats .match { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.jor-stats .match:first-of-type { margin-top: 0; }
+.jor-stats .row { display: flex; justify-content: space-between; gap: 10px; font-size: 0.86rem; padding: 2px 0; }
+.jor-stats .team { font-weight: 650; }
+.jor-stats .goals { display: inline-block; margin-left: 7px; padding: 0 7px; border-radius: 6px; background: var(--accent-dark); color: #ffffff; font-weight: 800; font-size: 0.8rem; font-variant-numeric: tabular-nums; vertical-align: 1px; }
+.jor-stats .xg { display: block; margin-top: 1px; color: var(--muted); font-weight: 600; font-size: 0.82rem; white-space: nowrap; }
+.jor-stats .vals { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--muted); }
+.jor-stats .vals strong { color: var(--ink); }
+.jor-stats .sectors { font-size: 0.76rem; color: var(--muted); text-align: right; }
+
+
+.jor-stats .prob { margin-top: 6px; font-size: 0.82rem; color: var(--muted); }
+.jor-stats .prob strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.jor-stats .prob-bar { display: flex; height: 8px; border-radius: 999px; overflow: hidden; margin-top: 4px; background: var(--surface-alt); border: 1px solid var(--border); }
+.jor-stats .prob-bar span { display: block; height: 100%; }
+.jor-stats .prob-bar .p1 { background: #1f9bd8; }
+.jor-stats .prob-bar .px { background: #cbd5e1; }
+.jor-stats .prob-bar .p2 { background: #d93a36; }
+
+/* Floating SVG Tooltip */
+#chart-tooltip {
+  position: fixed;
+  pointer-events: none;
+  background: rgba(15, 23, 42, 0.94);
+  color: #ffffff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.25);
+  z-index: 9999;
+  transform: translate(-50%, -125%);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+#chart-tooltip.visible { opacity: 1; }
+
+@media (forced-colors: active) {
+  :focus-visible { outline-color: Highlight; }
+  .legend li::before, .trend .grid, .trend .series { stroke: CanvasText; border-color: CanvasText; }
+  .trend .point, .legend li::after { fill: CanvasText; background: CanvasText; }
+}
+
+/* Classificació + mètriques */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#filters { display: none !important; }
+.classif-row { display: grid; grid-template-columns: minmax(0, 1fr) 215px; gap: 20px; align-items: stretch; }
+.classif-row > .card { min-width: 0; }
+section[aria-labelledby=cl-t] th, section[aria-labelledby=cl-t] td { padding: 9px 8px; }
+section[aria-labelledby=cl-t] td.sel-cell { text-align: center; width: 34px; }
+section[aria-labelledby=cl-t] td:nth-child(2) { text-align: center; width: 44px; }
+section[aria-labelledby=cl-t] td:nth-child(3), section[aria-labelledby=cl-t] thead th:nth-child(3) { text-align: left; }
+.metrics-card { padding: clamp(14px, 2vw, 20px); display: flex; }
+.metrics-card fieldset { flex: 1; display: flex; flex-direction: column; }
+.metrics-card .metric-options { flex: 1; justify-content: space-evenly; }
+.metrics-card .metric-options { flex-direction: column; align-items: stretch; }
+.metrics-card .metric-options label { justify-content: flex-start; }
+@media (max-width: 900px) {
+  .classif-row { grid-template-columns: minmax(0, 1fr); }
+  .metrics-card .metric-options { flex-direction: row; }
+}
+</style>
+</head>
+<body>
+<div id="chart-tooltip" role="tooltip"></div>
+<main>
+  <header aria-labelledby="title" class="card" data-artifact-component="hero" tabindex="0">
+    <div class="hero-content">
+      <div class="hero-brand">
+        <a class="hero-logo-link" href="https://stage.hattrick.org/Club/?TeamID=2471472" title="Ver o club klatchian Foreign Legion F.C. en Hattrick" aria-label="Ir ao club klatchian Foreign Legion F.C. en Hattrick"><span class="hero-logo hero-logo-initials" aria-hidden="true">KF</span></a>
+        <div>
+          <div class="kicker">Seguimento por xornada · <a href="https://stage.hattrick.org/World/Series/Fixtures.aspx?LeagueLevelUnitID=38614&amp;Season=84&amp;TeamId=2471472" style="color:#a7f3d0">Ver a serie en Hattrick</a></div>
+          <h1 id="title">Estatísticas do Klatchian</h1>
+        </div>
+      </div>
+      <p>Analiza a evolución táctica, compara os valores de HatStats e PStats e segue a clasificación xornada a xornada.</p>
+      <button type="button" class="next-match" id="next-match" data-team="klatchian Foreign Legion F.C." aria-pressed="false" hidden></button>
+      <div id="status" role="status">Os datos cárganse desde o libro de Excel.</div>
+      <noscript><p>Se o canvas non se executa, podes consultar as estatísticas nas follas de cada xornada.</p></noscript>
+    </div>
+    <a class="hero-switch" href="https://rapidonyar.github.io/ff/" title="Ver as estatísticas do FigaFactor FC" aria-label="Ir ás estatísticas do FigaFactor FC"><img src="https://raw.githubusercontent.com/rapidonyar/ff/5afd58611f3e2e32c40a140bd998b2db4793819f/3589594_1.png" alt="" /></a>
+  </header>
+
+  <div class="classif-row">
+  <section aria-labelledby="cl-t" class="card scroll">
+    <div class="sec-head">
+      <h2 id="cl-t">🏆 Clasificación · Despois de 5 xornadas</h2>
+      <p>Marca os equipos á esquerda para resaltalos e comparalos</p>
+      <p>C.D.Amaya e BURGOS CLUB DE FUTBIL substituíron equipos anteriores; a clasificación recolle os resultados do seu posto na serie.</p>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col" style="text-align:center"><input type="checkbox" id="select-all-teams" aria-label="Selecciona todos os equipos" title="Selecciona todos os equipos"/></th>
+          <th scope="col" style="text-align:center">Pos.</th>
+          <th scope="col">Equipo</th>
+          <th scope="col">PX</th>
+          <th scope="col">PG</th>
+          <th scope="col">PE</th>
+          <th scope="col">PP</th>
+          <th scope="col">GF</th>
+          <th scope="col">GC</th>
+          <th scope="col">DG</th>
+          <th scope="col">Puntos</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="sel-cell"><input type="checkbox" class="team-select" value="MrRust F.C." aria-label="Selecciona MrRust F.C. para comparar"/></td><td><span class="pos-badge pos-1">1</span></td><td><span data-t="MrRust F.C.">MrRust F.C.</span></td><td>5</td><td>4</td><td>1</td><td>0</td><td>24</td><td>0</td><td class="dg-pos">+24</td><th scope="row" class="pts-cell" style="text-align:right">13</th></tr>
+        <tr><td class="sel-cell"><input type="checkbox" class="team-select" value="klatchian Foreign Legion F.C." aria-label="Selecciona klatchian Foreign Legion F.C. para comparar" checked/></td><td><span class="pos-badge pos-2">2</span></td><td><span data-t="klatchian Foreign Legion F.C.">klatchian Foreign Legion F.C.</span></td><td>5</td><td>4</td><td>1</td><td>0</td><td>18</td><td>1</td><td class="dg-pos">+17</td><th scope="row" class="pts-cell" style="text-align:right">13</th></tr>
+        <tr><td class="sel-cell"><input type="checkbox" class="team-select" value="Astromonos" aria-label="Selecciona Astromonos para comparar"/></td><td><span class="pos-badge pos-3">3</span></td><td><span data-t="Astromonos">Astromonos</span></td><td>5</td><td>3</td><td>1</td><td>1</td><td>19</td><td>11</td><td class="dg-pos">+8</td><th scope="row" class="pts-cell" style="text-align:right">10</th></tr>
+        <tr><td class="sel-cell"><input type="checkbox" class="team-select" value="Héroes de Murcia" aria-label="Selecciona Héroes de Murcia para comparar"/></td><td><span class="pos-badge">4</span></td><td><span data-t="Héroes de Murcia">Héroes de Murcia</span></td><td>5</td><td>2</td><td>1</td><td>2</td><td>7</td><td>13</td><td class="dg-neg">-6</td><th scope="row" class="pts-cell" style="text-align:right">7</th></tr>
+        <tr><td class="sel-cell"><input type="checkbox" class="team-select" value="Besalu Clab 2" aria-label="Selecciona Besalu Clab 2 para comparar"/></td><td><span class="pos-badge">5</span></td><td><span data-t="Besalu Clab 2">Besalu Clab 2</span></td><td>5</td><td>2</td><td>0</td><td>3</td><td>4</td><td>14</td><td class="dg-neg">-10</td><th scope="row" class="pts-cell" style="text-align:right">6</th></tr>
+        <tr><td class="sel-cell"><input type="checkbox" class="team-select" value="Extremadura Champions" aria-label="Selecciona Extremadura Champions para comparar"/></td><td><span class="pos-badge">6</span></td><td><span data-t="Extremadura Champions">Extremadura Champions</span></td><td>5</td><td>1</td><td>0</td><td>4</td><td>9</td><td>18</td><td class="dg-neg">-9</td><th scope="row" class="pts-cell" style="text-align:right">3</th></tr>
+        <tr><td class="sel-cell"><input type="checkbox" class="team-select" value="C.D.Amaya" aria-label="Selecciona C.D.Amaya para comparar"/></td><td><span class="pos-badge">7</span></td><td><span data-t="C.D.Amaya">C.D.Amaya</span></td><td>5</td><td>1</td><td>0</td><td>4</td><td>5</td><td>16</td><td class="dg-neg">-11</td><th scope="row" class="pts-cell" style="text-align:right">3</th></tr>
+        <tr><td class="sel-cell"><input type="checkbox" class="team-select" value="BURGOS CLUB DE FUTBIL" aria-label="Selecciona BURGOS CLUB DE FUTBIL para comparar"/></td><td><span class="pos-badge">8</span></td><td><span data-t="BURGOS CLUB DE FUTBIL">BURGOS CLUB DE FUTBIL</span></td><td>5</td><td>1</td><td>0</td><td>4</td><td>7</td><td>20</td><td class="dg-neg">-13</td><th scope="row" class="pts-cell" style="text-align:right">3</th></tr>
+      </tbody>
+    </table>
+  </section>
+
+    <aside aria-label="Gráficos de rendemento" class="card controls metrics-card" hidden id="metrics-card">
+    <fieldset id="metrics">
+      <legend>Gráficos de rendemento</legend>
+      <div class="metric-options">
+        <label title="Hatstats"><input checked type="checkbox" value="0"/> HatStats</label>
+        <label title="PStats"><input type="checkbox" value="1"/> PStats</label>
+        <label title="Defensa Hatstats"><input type="checkbox" value="2"/> Defensa</label>
+        <label title="Centro do campo Hatstats"><input type="checkbox" value="3"/> Centro do campo</label>
+        <label title="Ataque Hatstats"><input type="checkbox" value="4"/> Ataque</label>
+      </div>
+      <button type="button" class="btn-mini" id="btn-no-metrics" style="margin-top:10px">Sen gráfico</button>
+    </fieldset>
+    </aside>
+  </div>
+
+  <section aria-label="Controis de visualización" class="card controls" data-artifact-component="filters" hidden id="filters" tabindex="0">
+    <fieldset>
+      <legend>Equipos para comparar</legend>
+      <div class="filter-header">
+        <p style="margin:0;font-size:0.84rem">Selecciona un equipo para ver o desglose ou varios para comparalos:</p>
+        <div class="quick-btns">
+          <button type="button" class="btn-mini" id="btn-ff">Só o Klatchian</button>
+          <button type="button" class="btn-mini" id="btn-all">Todos os equipos</button>
+        </div>
+      </div>
+      <div class="team-options" id="teams"></div>
+    </fieldset>
+  </section>
+
+  <section aria-labelledby="plot-title" class="card" data-artifact-component="chart" hidden id="plot" tabindex="0">
+    <div class="sec-head">
+      <h2 id="plot-title">📈 Comparación por xornada</h2>
+    </div>
+    <ul aria-label="Lenda das liñas" class="legend" hidden id="legend"></ul>
+    <p id="plot-note">Comparación dos valores rexistrados por xornada.</p>
+    <svg aria-describedby="plot-note" aria-labelledby="plot-title" class="trend" id="trend" role="img"></svg>
+  </section>
+
+  <section aria-labelledby="plot-title-p" class="card" data-artifact-component="chart" hidden id="plot-p" tabindex="0">
+    <div class="sec-head">
+      <h2 id="plot-title-p">📊 Comparación PStats por xornada</h2>
+    </div>
+    <ul aria-label="Lenda das liñas" class="legend" hidden id="legend-p"></ul>
+    <p id="plot-note-p">Comparación dos valores rexistrados por xornada.</p>
+    <svg aria-describedby="plot-note-p" aria-labelledby="plot-title-p" class="trend" id="trend-p" role="img"></svg>
+  </section>
+
+  <div hidden id="compare"></div>
+
+  <section aria-labelledby="averages-title" class="card scroll" id="averages">
+    <div class="sec-head">
+      <h2 id="averages-title">⚖️ Medias de HatStats e PStats por equipo</h2>
+      <p>Media aritmética das xornadas disputadas polos equipos seleccionados</p>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Equipo</th>
+          <th>Xornadas</th>
+          <th>HatStats (media)</th>
+          <th>PStats (media)</th>
+          <th>Puntos</th>
+          <th>Puntos esperados</th>
+          <th>Diferenza</th>
+        </tr>
+      </thead>
+      <tbody id="averages-body"></tbody>
+    </table>
+  </section>
+
+
+  <section aria-labelledby="ca-t" class="card">
+    <div class="sec-head">
+      <h2 id="ca-t">📅 Calendario e resultados</h2>
+      <p>Tempada regular · 14 xornadas · Preme unha xornada xogada para ver HatStats, PStats e probabilidades</p>
+    </div>
+    <div class="cal">
+      <div class="jor done"><h3>Xornada 1 <small>14-11-2026</small></h3><ul><li><span class="h"><span data-t="Héroes de Murcia">Héroes de Murcia</span></span><b>0 – 5</b><span class="a"><span data-t="MrRust F.C.">MrRust F.C.</span></span></li><li><span class="h"><span data-t="Besalu Clab 2">Besalu Clab 2</span></span><b>3 – 1</b><span class="a"><span data-t="Emochin FC">Emochin FC</span></span></li><li><span class="h"><span data-t="klatchian Foreign Legion F.C.">klatchian Foreign Legion F.C.</span></span><b>4 – 0</b><span class="a"><span data-t="Baradicto">Baradicto</span></span></li><li><span class="h"><span data-t="Extremadura Champions">Extremadura Champions</span></span><b>2 – 4</b><span class="a"><span data-t="Astromonos">Astromonos</span></span></li></ul></div>
+      <div class="jor done"><h3>Xornada 2 <small>21-11-2026</small></h3><ul><li><span class="h"><span data-t="PAULUSTACO FC">PAULUSTACO FC</span></span><b>1 – 2</b><span class="a"><span data-t="Héroes de Murcia">Héroes de Murcia</span></span></li><li><span class="h"><span data-t="Emochin FC">Emochin FC</span></span><b>0 – 5</b><span class="a"><span data-t="klatchian Foreign Legion F.C.">klatchian Foreign Legion F.C.</span></span></li><li><span class="h"><span data-t="MrRust F.C.">MrRust F.C.</span></span><b>9 – 0</b><span class="a"><span data-t="Extremadura Champions">Extremadura Champions</span></span></li><li><span class="h"><span data-t="Astromonos">Astromonos</span></span><b>6 – 0</b><span class="a"><span data-t="Besalu Clab 2">Besalu Clab 2</span></span></li></ul></div>
+      <div class="jor done"><h3>Xornada 3 <small>28-11-2026</small></h3><ul><li><span class="h"><span data-t="Héroes de Murcia">Héroes de Murcia</span></span><b>2 – 2</b><span class="a"><span data-t="Astromonos">Astromonos</span></span></li><li><span class="h"><span data-t="klatchian Foreign Legion F.C.">klatchian Foreign Legion F.C.</span></span><b>5 – 0</b><span class="a"><span data-t="Besalu Clab 2">Besalu Clab 2</span></span></li><li><span class="h"><span data-t="PAULUSTACO FC">PAULUSTACO FC</span></span><b>0 – 6</b><span class="a"><span data-t="MrRust F.C.">MrRust F.C.</span></span></li><li><span class="h"><span data-t="Extremadura Champions">Extremadura Champions</span></span><b>6 – 1</b><span class="a"><span data-t="Emochin FC">Emochin FC</span></span></li></ul></div>
+      <div class="jor done"><h3>Xornada 4 <small>05-12-2026</small></h3><ul><li><span class="h"><span data-t="C.D.Amaya">C.D.Amaya</span></span><b>4 – 0</b><span class="a"><span data-t="Héroes de Murcia">Héroes de Murcia</span></span></li><li><span class="h"><span data-t="Besalu Clab 2">Besalu Clab 2</span></span><b>1 – 0</b><span class="a"><span data-t="Extremadura Champions">Extremadura Champions</span></span></li><li><span class="h"><span data-t="MrRust F.C.">MrRust F.C.</span></span><b>0 – 0</b><span class="a"><span data-t="klatchian Foreign Legion F.C.">klatchian Foreign Legion F.C.</span></span></li><li><span class="h"><span data-t="Astromonos">Astromonos</span></span><b>6 – 3</b><span class="a"><span data-t="BURGOS CLUB DE FUTBIL">BURGOS CLUB DE FUTBIL</span></span></li></ul></div>
+      <div class="jor done"><h3>Xornada 5 <small>12-12-2026</small></h3><ul><li><span class="h"><span data-t="Héroes de Murcia">Héroes de Murcia</span></span><b>3 – 1</b><span class="a"><span data-t="Extremadura Champions">Extremadura Champions</span></span></li><li><span class="h"><span data-t="BURGOS CLUB DE FUTBIL">BURGOS CLUB DE FUTBIL</span></span><b>2 – 0</b><span class="a"><span data-t="Besalu Clab 2">Besalu Clab 2</span></span></li><li><span class="h"><span data-t="klatchian Foreign Legion F.C.">klatchian Foreign Legion F.C.</span></span><b>4 – 1</b><span class="a"><span data-t="Astromonos">Astromonos</span></span></li><li><span class="h"><span data-t="MrRust F.C.">MrRust F.C.</span></span><b>4 – 0</b><span class="a"><span data-t="C.D.Amaya">C.D.Amaya</span></span></li></ul></div>
+      <div class="jor"><h3>Xornada 6 <small>19-12-2026</small></h3><ul><li><span class="h"><span data-t="Besalu Clab 2">Besalu Clab 2</span></span><span class="np">—</span><span class="a"><span data-t="Héroes de Murcia">Héroes de Murcia</span></span></li><li><span class="h"><span data-t="C.D.Amaya">C.D.Amaya</span></span><span class="np">—</span><span class="a"><span data-t="BURGOS CLUB DE FUTBIL">BURGOS CLUB DE FUTBIL</span></span></li><li><span class="h"><span data-t="Extremadura Champions">Extremadura Champions</span></span><span class="np">—</span><span class="a"><span data-t="klatchian Foreign Legion F.C.">klatchian Foreign Legion F.C.</span></span></li><li><span class="h"><span data-t="Astromonos">Astromonos</span></span><span class="np">—</span><span class="a"><span data-t="MrRust F.C.">MrRust F.C.</span></span></li></ul></div>
+      <div class="jor"><h3>Xornada 7 <small>26-12-2026</small></h3><ul><li><span class="h"><span data-t="BURGOS CLUB DE FUTBIL">BURGOS CLUB DE FUTBIL</span></span><span class="np">—</span><span class="a"><span data-t="Extremadura Champions">Extremadura Champions</span></span></li><li><span class="h"><span data-t="MrRust F.C.">MrRust F.C.</span></span><span class="np">—</span><span class="a"><span data-t="Besalu Clab 2">Besalu Clab 2</span></span></li><li><span class="h"><span data-t="C.D.Amaya">C.D.Amaya</span></span><span class="np">—</span><span class="a"><span data-t="Astromonos">Astromonos</span></span></li><li><span class="h"><span data-t="Héroes de Murcia">Héroes de Murcia</span></span><span class="np">—</span><span class="a"><span data-t="klatchian Foreign Legion F.C.">klatchian Foreign Legion F.C.</span></span></li></ul></div>
+      <div class="jor"><h3>Xornada 8 <small>02-01-2027</small></h3><ul><li><span class="h"><span data-t="Astromonos">Astromonos</span></span><span class="np">—</span><span class="a"><span data-t="C.D.Amaya">C.D.Amaya</span></span></li><li><span class="h"><span data-t="Extremadura Champions">Extremadura Champions</span></span><span class="np">—</span><span class="a"><span data-t="BURGOS CLUB DE FUTBIL">BURGOS CLUB DE FUTBIL</span></span></li><li><span class="h"><span data-t="Besalu Clab 2">Besalu Clab 2</span></span><span class="np">—</span><span class="a"><span data-t="MrRust F.C.">MrRust F.C.</span></span></li><li><span class="h"><span data-t="klatchian Foreign Legion F.C.">klatchian Foreign Legion F.C.</span></span><span class="np">—</span><span class="a"><span data-t="Héroes de Murcia">Héroes de Murcia</span></span></li></ul></div>
+      <div class="jor"><h3>Xornada 9 <small>09-01-2027</small></h3><ul><li><span class="h"><span data-t="MrRust F.C.">MrRust F.C.</span></span><span class="np">—</span><span class="a"><span data-t="Astromonos">Astromonos</span></span></li><li><span class="h"><span data-t="BURGOS CLUB DE FUTBIL">BURGOS CLUB DE FUTBIL</span></span><span class="np">—</span><span class="a"><span data-t="C.D.Amaya">C.D.Amaya</span></span></li><li><span class="h"><span data-t="Héroes de Murcia">Héroes de Murcia</span></span><span class="np">—</span><span class="a"><span data-t="Besalu Clab 2">Besalu Clab 2</span></span></li><li><span class="h"><span data-t="klatchian Foreign Legion F.C.">klatchian Foreign Legion F.C.</span></span><span class="np">—</span><span class="a"><span data-t="Extremadura Champions">Extremadura Champions</span></span></li></ul></div>
+      <div class="jor"><h3>Xornada 10 <small>16-01-2027</small></h3><ul><li><span class="h"><span data-t="C.D.Amaya">C.D.Amaya</span></span><span class="np">—</span><span class="a"><span data-t="MrRust F.C.">MrRust F.C.</span></span></li><li><span class="h"><span data-t="Astromonos">Astromonos</span></span><span class="np">—</span><span class="a"><span data-t="klatchian Foreign Legion F.C.">klatchian Foreign Legion F.C.</span></span></li><li><span class="h"><span data-t="Extremadura Champions">Extremadura Champions</span></span><span class="np">—</span><span class="a"><span data-t="Héroes de Murcia">Héroes de Murcia</span></span></li><li><span class="h"><span data-t="Besalu Clab 2">Besalu Clab 2</span></span><span class="np">—</span><span class="a"><span data-t="BURGOS CLUB DE FUTBIL">BURGOS CLUB DE FUTBIL</span></span></li></ul></div>
+      <div class="jor"><h3>Xornada 11 <small>23-01-2027</small></h3><ul><li><span class="h"><span data-t="Héroes de Murcia">Héroes de Murcia</span></span><span class="np">—</span><span class="a"><span data-t="C.D.Amaya">C.D.Amaya</span></span></li><li><span class="h"><span data-t="BURGOS CLUB DE FUTBIL">BURGOS CLUB DE FUTBIL</span></span><span class="np">—</span><span class="a"><span data-t="Astromonos">Astromonos</span></span></li><li><span class="h"><span data-t="klatchian Foreign Legion F.C.">klatchian Foreign Legion F.C.</span></span><span class="np">—</span><span class="a"><span data-t="MrRust F.C.">MrRust F.C.</span></span></li><li><span class="h"><span data-t="Extremadura Champions">Extremadura Champions</span></span><span class="np">—</span><span class="a"><span data-t="Besalu Clab 2">Besalu Clab 2</span></span></li></ul></div>
+      <div class="jor"><h3>Xornada 12 <small>30-01-2027</small></h3><ul><li><span class="h"><span data-t="C.D.Amaya">C.D.Amaya</span></span><span class="np">—</span><span class="a"><span data-t="Extremadura Champions">Extremadura Champions</span></span></li><li><span class="h"><span data-t="Besalu Clab 2">Besalu Clab 2</span></span><span class="np">—</span><span class="a"><span data-t="klatchian Foreign Legion F.C.">klatchian Foreign Legion F.C.</span></span></li><li><span class="h"><span data-t="MrRust F.C.">MrRust F.C.</span></span><span class="np">—</span><span class="a"><span data-t="BURGOS CLUB DE FUTBIL">BURGOS CLUB DE FUTBIL</span></span></li><li><span class="h"><span data-t="Astromonos">Astromonos</span></span><span class="np">—</span><span class="a"><span data-t="Héroes de Murcia">Héroes de Murcia</span></span></li></ul></div>
+      <div class="jor"><h3>Xornada 13 <small>06-02-2027</small></h3><ul><li><span class="h"><span data-t="Besalu Clab 2">Besalu Clab 2</span></span><span class="np">—</span><span class="a"><span data-t="Astromonos">Astromonos</span></span></li><li><span class="h"><span data-t="Extremadura Champions">Extremadura Champions</span></span><span class="np">—</span><span class="a"><span data-t="MrRust F.C.">MrRust F.C.</span></span></li><li><span class="h"><span data-t="Héroes de Murcia">Héroes de Murcia</span></span><span class="np">—</span><span class="a"><span data-t="BURGOS CLUB DE FUTBIL">BURGOS CLUB DE FUTBIL</span></span></li><li><span class="h"><span data-t="klatchian Foreign Legion F.C.">klatchian Foreign Legion F.C.</span></span><span class="np">—</span><span class="a"><span data-t="C.D.Amaya">C.D.Amaya</span></span></li></ul></div>
+      <div class="jor"><h3>Xornada 14 <small>13-02-2027</small></h3><ul><li><span class="h"><span data-t="Astromonos">Astromonos</span></span><span class="np">—</span><span class="a"><span data-t="Extremadura Champions">Extremadura Champions</span></span></li><li><span class="h"><span data-t="C.D.Amaya">C.D.Amaya</span></span><span class="np">—</span><span class="a"><span data-t="Besalu Clab 2">Besalu Clab 2</span></span></li><li><span class="h"><span data-t="BURGOS CLUB DE FUTBIL">BURGOS CLUB DE FUTBIL</span></span><span class="np">—</span><span class="a"><span data-t="klatchian Foreign Legion F.C.">klatchian Foreign Legion F.C.</span></span></li><li><span class="h"><span data-t="MrRust F.C.">MrRust F.C.</span></span><span class="np">—</span><span class="a"><span data-t="Héroes de Murcia">Héroes de Murcia</span></span></li></ul></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const DADES={"jornada1": "[[\"Equipo\", \"ID equipo\", \"ID partido\", \"Centro do campo\", \"Defensa dereita\", \"Defensa central\", \"Defensa esquerda\", \"Ataque dereito\", \"Ataque central\", \"Ataque esquerdo\", \"Hatstats\", \"Pstats\", \"Defensa Hatstats\", \"Centro do campo Hatstats\", \"Ataque Hatstats\", \"TLI defensa\", \"TLI ataque\"], [\"Héroes de Murcia\", 3492023.0, 774067102.0, 3.75, 3.5, 5.5, 3.75, 3.75, 4.5, 3.5, 116.0, 12.838, 42.0, 36.0, 38.0, 4.5, 3.75], [\"MrRust F.C.\", 1457292.0, 774067102.0, 5.5, 10.0, 9.5, 9.0, 8.25, 6.5, 6.75, 239.0, 24.568, 105.0, 57.0, 77.0, 6.75, 6.0], [\"Besalu Clab 2\", 1434786.0, 774067104.0, 3.5, 4.5, 5.75, 4.75, 4.0, 3.0, 3.25, 116.0, 12.226, 51.0, 33.0, 32.0, 4.75, 3.75], [\"Emochin FC\", 3473017.0, 774067104.0, 3.75, 3.0, 3.75, 4.0, 4.25, 3.5, 3.75, 107.0, 11.932, 34.0, 36.0, 37.0, 4.75, 4.75], [\"klatchian Foreign Legion F.C.\", 2471472.0, 774067105.0, 4.5, 13.5, 12.75, 13.0, 5.0, 7.25, 4.0, 249.0, 23.932, 148.0, 45.0, 56.0, 7.25, 5.25], [\"Baradicto\", 3463578.0, 774067105.0, 4.0, 4.0, 5.0, 5.25, 4.0, 3.0, 3.75, 121.0, 13.074, 48.0, 39.0, 34.0, 5.0, 5.0], [\"Extremadura Champions\", 3493037.0, 774067106.0, 3.25, 4.75, 5.0, 3.25, 4.75, 4.5, 3.5, 115.0, 12.324, 43.0, 30.0, 42.0, 4.5, 4.0], [\"Astromonos\", 3452423.0, 774067106.0, 3.75, 5.75, 7.25, 6.75, 5.75, 5.5, 5.5, 164.0, 16.888, 70.0, 36.0, 58.0, 5.5, 5.0]]", "jornada2": "[[\"Equipo\", \"ID equipo\", \"ID partido\", \"Centro do campo\", \"Defensa dereita\", \"Defensa central\", \"Defensa esquerda\", \"Ataque dereito\", \"Ataque central\", \"Ataque esquerdo\", \"Hatstats\", \"Pstats\", \"Defensa Hatstats\", \"Centro do campo Hatstats\", \"Ataque Hatstats\", \"TLI defensa\", \"TLI ataque\"], [\"PAULUSTACO FC\", 3525030.0, 774067107.0, 4.5, 4.0, 4.75, 4.75, 4.25, 3.25, 3.75, 126.0, 13.998, 45.0, 45.0, 36.0, 5.0, 4.75], [\"Héroes de Murcia\", 3492023.0, 774067107.0, 3.25, 3.75, 5.5, 3.75, 3.75, 4.5, 3.5, 111.0, 11.984, 43.0, 30.0, 38.0, 4.5, 3.75], [\"Emochin FC\", 3473017.0, 774067108.0, 4.25, 3.0, 4.0, 4.0, 4.0, 2.75, 3.25, 108.0, 12.268, 35.0, 42.0, 31.0, 4.5, 4.75], [\"klatchian Foreign Legion F.C.\", 2471472.0, 774067108.0, 4.5, 13.75, 12.75, 13.0, 5.75, 7.5, 4.0, 254.0, 24.414, 149.0, 45.0, 60.0, 7.0, 5.0], [\"MrRust F.C.\", 1457292.0, 774067109.0, 6.0, 10.5, 9.5, 9.0, 7.0, 5.75, 6.0, 236.0, 24.468, 107.0, 63.0, 66.0, 6.5, 5.75], [\"Extremadura Champions\", 3493037.0, 774067109.0, 3.0, 5.25, 5.25, 3.5, 4.5, 4.75, 3.75, 117.0, 12.278, 47.0, 27.0, 43.0, 4.5, 4.0], [\"Astromonos\", 3452423.0, 774067110.0, 4.5, 6.5, 8.5, 7.5, 4.75, 4.75, 4.5, 173.0, 17.952, 81.0, 45.0, 47.0, 5.5, 5.0], [\"Besalu Clab 2\", 1434786.0, 774067110.0, 3.25, 4.5, 5.75, 4.75, 4.0, 3.0, 3.25, 113.0, 11.766, 51.0, 30.0, 32.0, 4.75, 3.75]]", "jornada3": "[[\"Equipo\", \"ID equipo\", \"ID partido\", \"Centro do campo\", \"Defensa dereita\", \"Defensa central\", \"Defensa esquerda\", \"Ataque dereito\", \"Ataque central\", \"Ataque esquerdo\", \"Hatstats\", \"Pstats\", \"Defensa Hatstats\", \"Centro do campo Hatstats\", \"Ataque Hatstats\", \"TLI defensa\", \"TLI ataque\"], [\"Héroes de Murcia\", 3492023.0, 774067111.0, 3.75, 3.75, 5.5, 3.75, 3.75, 4.5, 3.5, 117.0, 12.904, 43.0, 36.0, 38.0, 4.5, 3.75], [\"Astromonos\", 3452423.0, 774067111.0, 3.75, 5.25, 7.25, 6.25, 6.5, 6.25, 6.0, 168.0, 17.488, 66.0, 36.0, 66.0, 5.5, 5.0], [\"klatchian Foreign Legion F.C.\", 2471472.0, 774067112.0, 5.75, 13.75, 12.5, 13.0, 6.25, 8.25, 4.25, 274.0, 27.298, 148.0, 60.0, 66.0, 7.0, 5.25], [\"Besalu Clab 2\", 1434786.0, 774067112.0, 3.25, 4.5, 5.75, 4.75, 4.0, 3.0, 3.25, 113.0, 11.766, 51.0, 30.0, 32.0, 4.75, 3.75], [\"PAULUSTACO FC\", 3525030.0, 774067113.0, 4.0, 4.5, 4.5, 4.25, 4.25, 3.25, 3.5, 118.0, 12.894, 44.0, 39.0, 35.0, 4.75, 4.5], [\"MrRust F.C.\", 1457292.0, 774067113.0, 5.25, 10.25, 9.5, 8.75, 7.0, 6.25, 6.75, 230.0, 23.5, 105.0, 54.0, 71.0, 6.75, 6.0], [\"Extremadura Champions\", 3493037.0, 774067114.0, 3.5, 5.5, 5.75, 3.75, 4.5, 4.25, 3.5, 124.0, 13.154, 51.0, 33.0, 40.0, 4.5, 4.0], [\"Emochin FC\", 3473017.0, 774067114.0, 3.5, 3.0, 4.0, 4.0, 4.25, 3.25, 3.25, 102.0, 11.24, 35.0, 33.0, 34.0, 4.75, 4.75]]", "jornada4": "[[\"Equipo\", \"ID equipo\", \"ID partido\", \"Centro do campo\", \"Defensa dereita\", \"Defensa central\", \"Defensa esquerda\", \"Ataque dereito\", \"Ataque central\", \"Ataque esquerdo\", \"Hatstats\", \"Pstats\", \"Defensa Hatstats\", \"Centro do campo Hatstats\", \"Ataque Hatstats\", \"TLI defensa\", \"TLI ataque\"], [\"C.D.Amaya\", 3533346.0, 774067115.0, 4.5, 7.5, 8.25, 4.25, 5.0, 5.0, 2.5, 157.0, 16.726, 71.0, 45.0, 41.0, 5.75, 5.0], [\"Héroes de Murcia\", 3492023.0, 774067115.0, 3.25, 3.5, 5.5, 3.75, 3.75, 4.5, 3.5, 110.0, 11.918, 42.0, 30.0, 38.0, 4.5, 3.75], [\"Besalu Clab 2\", 1434786.0, 774067116.0, 3.5, 4.75, 5.5, 4.5, 3.5, 3.0, 3.75, 115.0, 12.138, 50.0, 33.0, 32.0, 4.75, 3.75], [\"Extremadura Champions\", 3493037.0, 774067116.0, 3.0, 5.25, 5.25, 3.5, 4.5, 4.75, 4.0, 118.0, 12.374, 47.0, 27.0, 44.0, 4.5, 4.0], [\"MrRust F.C.\", 1457292.0, 774067117.0, 5.75, 8.75, 8.5, 8.0, 9.0, 6.75, 8.75, 241.0, 25.266, 92.0, 60.0, 89.0, 6.5, 5.5], [\"klatchian Foreign Legion F.C.\", 2471472.0, 774067117.0, 5.0, 11.75, 10.75, 10.75, 7.25, 9.75, 5.0, 254.0, 25.62, 124.0, 51.0, 79.0, 6.75, 5.25], [\"Astromonos\", 3452423.0, 774067118.0, 4.25, 6.25, 8.0, 6.75, 5.75, 5.5, 5.25, 174.0, 18.108, 75.0, 42.0, 57.0, 5.5, 5.0], [\"BURGOS CLUB DE FUTBIL\", 3532536.0, 774067118.0, 4.0, 3.5, 4.75, 5.0, 4.25, 3.25, 4.0, 120.0, 13.108, 44.0, 39.0, 37.0, 5.0, 4.75]]", "jornada5": "[[\"Equipo\", \"ID equipo\", \"ID partido\", \"Centro do campo\", \"Defensa dereita\", \"Defensa central\", \"Defensa esquerda\", \"Ataque dereito\", \"Ataque central\", \"Ataque esquerdo\", \"Hatstats\", \"Pstats\", \"Defensa Hatstats\", \"Centro do campo Hatstats\", \"Ataque Hatstats\", \"TLI defensa\", \"TLI ataque\"], [\"Héroes de Murcia\", 3492023.0, 774067119.0, 3.75, 3.75, 5.5, 3.75, 3.75, 4.5, 3.5, 117.0, 12.904, 43.0, 36.0, 38.0, 4.5, 3.75], [\"Extremadura Champions\", 3493037.0, 774067119.0, 3.0, 5.25, 5.25, 3.5, 5.0, 4.75, 3.75, 119.0, 12.47, 47.0, 27.0, 45.0, 4.5, 4.0], [\"BURGOS CLUB DE FUTBIL\", 3532536.0, 774067120.0, 4.25, 3.75, 5.0, 4.75, 3.75, 3.0, 3.5, 119.0, 13.144, 45.0, 42.0, 32.0, 5.0, 4.75], [\"Besalu Clab 2\", 1434786.0, 774067120.0, 3.25, 4.5, 5.75, 4.75, 4.0, 3.0, 3.25, 113.0, 11.766, 51.0, 30.0, 32.0, 4.75, 3.75], [\"klatchian Foreign Legion F.C.\", 2471472.0, 774067121.0, 6.0, 12.5, 11.75, 11.75, 6.5, 8.75, 4.5, 268.0, 27.282, 135.0, 63.0, 70.0, 6.75, 5.25], [\"Astromonos\", 3452423.0, 774067121.0, 3.5, 5.5, 7.0, 6.0, 6.25, 5.5, 5.5, 158.0, 16.268, 65.0, 33.0, 60.0, 5.25, 4.75], [\"MrRust F.C.\", 1457292.0, 774067122.0, 6.0, 9.5, 9.25, 9.0, 7.75, 6.25, 8.25, 245.0, 25.524, 102.0, 63.0, 80.0, 6.75, 5.5], [\"C.D.Amaya\", 3533346.0, 774067122.0, 3.75, 3.5, 4.75, 5.25, 4.5, 3.25, 4.0, 119.0, 12.81, 45.0, 36.0, 38.0, 5.0, 4.75]]"};
+window.getDataBindingValue=k=>Promise.resolve(DADES[k]);
+</script>
+
+<script>
+(() => {
+'use strict';
+const el=id=>document.getElementById(id), teams=el('teams'), all={checked:false}, filters=el('filters');
+const names=['Hatstats','PStats','Defensa Hatstats','Centro do campo Hatstats','Ataque Hatstats'];
+const choices=Array.from(document.querySelectorAll('#metrics input'));
+const active=()=>choices.filter(c=>c.checked&&!c.disabled).map(c=>Number(c.value));
+const nf=new Intl.NumberFormat('gl-ES',{maximumFractionDigits:2});
+const pf=new Intl.NumberFormat('gl-ES',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmt=(v,k)=>v===null?'—':(k===1?pf:nf).format(v);
+const clean=x=>String(x??'').trim();
+const norm=x=>clean(x).replace(/\s+/g,' ').toLocaleLowerCase('gl-ES');
+const num=x=>{const s=clean(x);if(!/^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)(?:e[+-]?\d+)?$/i.test(s))return null;const v=Number(s.replace(',','.'));return Number.isFinite(v)?v:null;};
+const add=(parent,tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;parent.append(n);return n;};
+const sources=new Map([
+  ['jornada1',()=>window.getDataBindingValue('jornada1')],
+  ['jornada2',()=>window.getDataBindingValue('jornada2')],
+  ['jornada3',()=>window.getDataBindingValue('jornada3')],
+  ['jornada4',()=>window.getDataBindingValue('jornada4')],
+  ['jornada5',()=>window.getDataBindingValue('jornada5')]
+]);
+const datasets=new Map(), tickets=new Map();
+const collator=new Intl.Collator('gl-ES');
+let rows=[], clubOptions=[], chosen=new Set(), initialized=false, charts=[];
+const palette=['#047857','#1d4ed8','#c2410c','#7e22ce','#be123c','#4d7c0f','#3730a3','#92400e'];
+const dashes=['none','8 3','3 3','10 3 2 3','6 2 2 2','2 2','12 4','5 3 1 3'];
+
+function fallback(message){el('status').hidden=false;el('status').textContent=message;charts=[];for(const id of ['filters','metrics-card','plot','plot-p','compare'])el(id).hidden=true;}
+
+function comparisonPanel(suffix){
+  const panel=el('plot').cloneNode(true);
+  panel.id='plot'+suffix;
+  for(const node of panel.querySelectorAll('[id]'))node.id+=suffix;
+  panel.setAttribute('aria-labelledby','plot-title'+suffix);
+  const svg=panel.querySelector('svg');
+  svg.setAttribute('aria-labelledby','plot-title'+suffix);
+  svg.setAttribute('aria-describedby','plot-note'+suffix);
+  return panel;
+}
+
+function render(){
+  const keys=active(), clubs=clubOptions.filter(([id])=>chosen.has(id)), multi=clubs.length>1;
+  const rounds=[...datasets.values()].filter(Boolean).sort((a,b)=>a.round-b.round);
+  const byClub=clubs.map(([id,name])=>({name,slot:clubOptions.findIndex(c=>c[0]===id),data:rounds.map(d=>{
+    const found=d.teams.find(x=>x.id===id);
+    return {round:`Xornada ${d.round}`,club:name,match:found?.match||'',values:found?.values??names.map(()=>null)};
+  })}));
+  rows=rounds.map(d=>({round:`Xornada ${d.round}`}));
+  const detail=rounds.flatMap((_,i)=>byClub.map(c=>c.data[i]));
+  const seen=detail.filter(r=>keys.some(i=>r.values[i]!==null));
+  el('title').textContent=multi?'Comparación de equipos':clubs.length?`Estatísticas: ${clubs[0][1]}`:'Estatísticas do Klatchian';
+  const missing=[...datasets.values()].filter(x=>x===null).length;
+  el('status').textContent=(!clubs.length?'Marca polo menos un equipo.':!keys.length?'':`${multi?`${clubs.length} equipos seleccionados · `:''}${new Set(seen.map(r=>r.round)).size} de ${rounds.length} xornadas con datos`)+(missing?` (${missing} sen cargar)`:'');
+  el('status').hidden=!el('status').textContent;
+  const compare=el('compare');compare.hidden=!multi||!keys.length;
+  const wanted=multi?keys.map(k=>'plot-c'+k):[];
+  if(Array.from(compare.children,c=>c.id).join()!==wanted.join())compare.replaceChildren(...wanted.map(id=>comparisonPanel(id.slice(4))));
+  charts=[];
+  for(const [suffix, selected] of [['',keys.filter(k=>k!==1)],['-p',keys.filter(k=>k===1)]]){
+    el('plot'+suffix).hidden=clubs.length!==1||!selected.length;
+    if(!el('plot'+suffix).hidden)charts.push({suffix,keys:selected,byClub,multi:false});
+  }
+  if(multi)for(const key of keys){const suffix='-c'+key;el('plot'+suffix).hidden=false;charts.push({suffix,keys:[key],byClub,multi:true});}
+  for(const chart of charts){const {suffix,keys:selected}=chart;el('plot-title'+suffix).textContent=(selected.length===1?'📊 '+names[selected[0]]:'📈 HatStats e desglose')+' por xornada';draw(chart);}
+  filters.hidden=false;el('metrics-card').hidden=false;
+}
+
+function draw({suffix,keys,byClub,multi}){
+  const k=keys[0], svg=el('trend'+suffix), joint=multi||keys.length>1;
+  const series=byClub.flatMap(({name,slot,data:clubRows})=>keys.map(key=>{const data=clubRows.map((r,i)=>({r,i,v:r.values[key]}));return {key,data,points:data.filter(q=>q.v!==null),style:multi?'club':({2:'defense',3:'mid',4:'attack'}[key]||''),label:multi?name:names[key],color:palette[slot%palette.length],dash:dashes[slot%dashes.length]};}));
+  const points=series.flatMap(a=>a.points), count=new Set(points.map(q=>q.i)).size;
+  svg.replaceChildren();svg.hidden=!points.length;
+  const legend=el('legend'+suffix);legend.replaceChildren();legend.hidden=!joint;
+  if(joint)for(const a of series){const item=add(legend,'li',a.label+(a.points.length?'':' (sen datos)'));item.className=a.style;if(multi){item.style.setProperty('--club',a.color);item.style.setProperty('--line',a.dash==='none'?'solid':a.dash==='3 3'?'dotted':'dashed');}}
+  if(!points.length){el('plot-note'+suffix).textContent='Aínda non hai valores rexistrados para a selección.';return;}
+  const stride=Math.max(1,Math.ceil(points.length/2000));
+  el('plot-note'+suffix).textContent=`${nf.format(count)} xornadas con datos. Pasa o cursor sobre os puntos para ver o valor exacto.`;
+  const {width}=svg.getBoundingClientRect();const w=Math.max(180,width||el('plot'+suffix).clientWidth-50), h=250;
+  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  let lo=Infinity,hi=-Infinity;for(const q of points){lo=Math.min(lo,q.v);hi=Math.max(hi,q.v);}
+  const span=hi-lo||Math.max(Math.abs(hi)*.08,1);lo-=span*.16;hi+=span*.16;
+  const ticks=Array.from({length:5},(_,i)=>lo+(hi-lo)*i/4);
+  const l=Math.min(w*.38,Math.max(46,...ticks.map(v=>fmt(v,k).length*8+9))), r=w-20, top=18, bottom=212;
+  let start=rows.length-1,end=0;for(const q of points){start=Math.min(start,q.i);end=Math.max(end,q.i);}
+  if(all.checked){start=0;end=rows.length-1;}
+  const x=i=>start===end?(l+r)/2:l+(r-l)*(i-start)/(end-start);
+  const y=v=>bottom-(bottom-top)*(v-lo)/(hi-lo);
+  const mark=(tag,attrs,text)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [a,b] of Object.entries(attrs))n.setAttribute(a,b);if(text!==undefined)n.textContent=text;svg.append(n);return n;};
+  for(const v of ticks){const py=y(v);mark('line',{x1:l,x2:r,y1:py,y2:py,class:'grid'});mark('text',{x:l-8,y:py+4,'text-anchor':'end'},fmt(v,k));}
+  for(const a of series){
+    const plotted=a.points.filter((_,i)=>i%stride===0);
+    let d='',prev=-Infinity;
+    for(const q of plotted){const connected=prev+1===q.i||(stride>1&&Number.isFinite(prev)&&a.data.slice(prev+1,q.i).every(b=>b.v!==null));d+=`${connected?'L':'M'}${x(q.i)},${y(q.v)} `;prev=q.i;}
+    if(d){const path=mark('path',{d,class:`series ${a.style}`,'stroke-linejoin':'round','stroke-linecap':'round'});if(multi){path.style.setProperty('--club',a.color);path.style.setProperty('--dash',a.dash);}}
+    for(const q of plotted){
+      const px=x(q.i),py=y(q.v), cls=`point ${a.style}`;
+      const dot=a.style==='defense'?mark('polygon',{points:`${px},${py-5.5} ${px+5.5},${py+4.5} ${px-5.5},${py+4.5}`,class:cls}):a.style==='mid'?mark('rect',{x:px-4.5,y:py-4.5,width:9,height:9,rx:2,class:cls}):a.style==='attack'?mark('polygon',{points:`${px},${py-5.5} ${px+5.5},${py} ${px},${py+5.5} ${px-5.5},${py}`,class:cls}):mark('circle',{cx:px,cy:py,r:5,class:cls});
+      if(multi){dot.classList.add('club-point');dot.style.setProperty('--club',a.color);}
+      const tipText=`${multi?a.label+' · ':''}${names[a.key]} (${q.r.round}): ${fmt(q.v,a.key)}`;
+      dot.dataset.tip=tipText;
+      const label=document.createElementNS('http://www.w3.org/2000/svg','title');label.textContent=tipText;dot.append(label);
+    }
+  }
+  const step=Math.max(1,Math.ceil((end-start)/Math.max(1,Math.floor((r-l)/45))));
+  const labels=[];for(let i=start;i<=end;i+=step)labels.push(i);
+  if(labels.at(-1)!==end){if(x(end)-x(labels.at(-1))<40&&labels.length>1)labels.pop();labels.push(end);}
+  for(const i of labels){const m=rows[i].round.match(/\d+$/);mark('text',{x:x(i),y:238,'text-anchor':'middle'},'J'+(m?m[0]:i+1));}
+}
+
+function redraw(){try{for(const chart of charts)draw(chart);}catch{fallback('Non se puido mostrar o gráfico.');}}
+if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(redraw);observer.observe(el('plot'));observer.observe(el('plot-p'));observer.observe(el('compare'));}
+window.addEventListener('resize',redraw);
+function repaint(){try{render();}catch{fallback('Non se puideron mostrar as estatísticas.');}}
+
+async function readRound(key){
+  const ticket=(tickets.get(key)||0)+1;tickets.set(key,ticket);
+  let dataset=null;
+  try{
+    if(typeof window.getDataBindingValue!=='function')throw new Error();
+    const raw=await sources.get(key)();
+    const data=typeof raw==='string'?JSON.parse(raw):null;
+    if(!Array.isArray(data)||!data.every(Array.isArray))throw new Error();
+    const round=Number(key.match(/\d+$/)[0]);
+    if(!data.length){dataset={round,teams:[],cols:[]};}
+    else{
+      const [head,...body]=data, h=head.map(norm);
+      const n=h.indexOf('equipo'), id=h.indexOf('id equipo'), match=h.indexOf('id partido');
+      const cols=names.map(label=>h.indexOf(norm(label)));
+      if(n<0||cols.every(i=>i<0))throw new Error();
+      const clubs=body.filter(r=>clean(r[n])).map(r=>({name:clean(r[n]),id:clean(r[id])||'nom:'+norm(r[n]),matchId:clean(r[match]),values:cols.map(i=>num(r[i]))}));
+      const fixtures=new Map();
+      for(const club of clubs)if(club.matchId){if(!fixtures.has(club.matchId))fixtures.set(club.matchId,[]);fixtures.get(club.matchId).push(club.name);}
+      for(const club of clubs){const pair=fixtures.get(club.matchId);club.match=pair?.length===2?pair.join(' – '):'';}
+      dataset={round,teams:clubs,cols};
+    }
+  }catch{dataset=null;}
+  if(tickets.get(key)===ticket)datasets.set(key,dataset);
+}
+
+async function refresh(keys){
+  await Promise.all(keys.map(readRound));
+  const clubs=new Map();
+  for(const d of datasets.values())if(d)for(const c of d.teams)clubs.set(c.id,c.name);
+  if(!clubs.size){fallback([...datasets.values()].some(Boolean)?'Non hai ningún equipo nas follas de xornada.':'Non se puideron cargar os datos das follas de xornada.');return;}
+  for(const [i,c] of choices.entries()){c.disabled=![...datasets.values()].some(d=>d?.cols[i]>=0);c.parentElement.hidden=c.disabled;}
+  const options=[...clubs].sort((a,b)=>collator.compare(a[1],b[1]));
+  if(!initialized){chosen.add((options.find(([,name])=>norm(name)==='klatchian foreign legion f.c.')||options[0])[0]);initialized=true;}
+  if(JSON.stringify(options)!==JSON.stringify(clubOptions)){
+    clubOptions=options;
+    const existing=new Map(Array.from(teams.querySelectorAll('input'),input=>[input.value,input.parentElement]));
+    const keep=new Set(options.map(([id])=>id));
+    for(const [id,label] of existing)if(!keep.has(id))label.remove();
+    options.forEach(([id,name],i)=>{
+      const label=existing.get(id)||document.createElement('label');
+      if(!existing.has(id)){
+        const box=add(label,'input');box.type='checkbox';box.value=id;box.checked=chosen.has(id);
+        add(label,'span',name);
+      }else label.lastElementChild.textContent=name;
+      if(teams.children[i]!==label)teams.insertBefore(label,teams.children[i]||null);
+    });
+  }
+  repaint();
+}
+
+el('metrics').addEventListener('change',()=>repaint());
+el('btn-no-metrics').addEventListener('click',()=>{choices.forEach(c=>{c.checked=false;});repaint();});
+filters.addEventListener('change',event=>{const input=event.target;if(teams.contains(input)){if(input.checked)chosen.add(input.value);else chosen.delete(input.value);}repaint();});
+
+// Quick selection buttons
+el('btn-ff').addEventListener('click', () => {
+  chosen.clear();
+  teams.querySelectorAll('input').forEach(inp => {
+    const isFF = norm(inp.nextElementSibling.textContent) === 'klatchian foreign legion f.c.';
+    inp.checked = isFF;
+    if (isFF) chosen.add(inp.value);
+  });
+  repaint();
+});
+el('btn-all').addEventListener('click', () => {
+  chosen.clear();
+  teams.querySelectorAll('input').forEach(inp => {
+    inp.checked = true;
+    chosen.add(inp.value);
+  });
+  repaint();
+});
+
+// Proper partit de l'equip (llegit del calendari de la pàgina); en clicar-lo se seleccionen els dos equips
+const nextBtn = el('next-match');
+let nextPair = null, nextCard = null;
+function findNextMatch(team) {
+  const target = norm(team);
+  for (const jor of document.querySelectorAll('.cal .jor')) {
+    for (const li of jor.querySelectorAll('li')) {
+      if (!li.querySelector('.np')) continue;
+      const home = li.querySelector('.h')?.textContent.trim(), away = li.querySelector('.a')?.textContent.trim();
+      if (home && away && (norm(home) === target || norm(away) === target)) {
+        const h3 = jor.querySelector('h3');
+        return { home, away, card: jor, round: h3.childNodes[0].textContent.trim(), date: h3.querySelector('small')?.textContent.trim() || '' };
+      }
+    }
+  }
+  return null;
+}
+function renderNextMatch() {
+  const m = findNextMatch(nextBtn.dataset.team);
+  nextPair = m ? [m.home, m.away] : null;
+  nextCard = m ? m.card : null;
+  nextBtn.hidden = !m;
+  if (!m) return;
+  nextBtn.replaceChildren();
+  add(nextBtn, 'span', `Próximo partido · ${m.round}${m.date ? ' · ' + m.date : ''}`).className = 'nm-label';
+  const teamsLine = add(nextBtn, 'span');
+  teamsLine.className = 'nm-teams';
+  [m.home, m.away].forEach((name, i) => {
+    if (i) teamsLine.append(' – ');
+    const t = norm(name) === norm(nextBtn.dataset.team) ? add(teamsLine, 'strong', name) : add(teamsLine, 'span', name);
+    return t;
+  });
+  const label = `Próximo partido, ${m.round}: ${m.home} contra ${m.away}. Preme para seleccionar os dous equipos.`;
+  nextBtn.title = 'Preme para seleccionar os dous equipos';
+  nextBtn.setAttribute('aria-label', label);
+}
+function attachNextProb() {
+  if (!nextCard || !nextPair) return;
+  nextBtn.querySelector('.prob')?.remove();
+  const li = [...nextCard.querySelectorAll('li')].find(x => {
+    const n = [...x.querySelectorAll('[data-t]')].map(s => s.dataset.t);
+    return n.length === 2 && norm(n[0]) === norm(nextPair[0]) && norm(n[1]) === norm(nextPair[1]);
+  });
+  const src = li?.querySelector('.prob');
+  if (!src) return;
+  const line = src.cloneNode(true);
+  line.style.display = '';
+  nextBtn.append(line);
+  const extra = src.getAttribute('aria-label');
+  if (extra) nextBtn.setAttribute('aria-label', nextBtn.getAttribute('aria-label') + ' ' + extra + '.');
+}
+document.addEventListener('DOMContentLoaded', attachNextProb);
+function syncNextMatch() {
+  if (!nextPair) return;
+  const sel = [...chosen].map(id => clubOptions.find(c => c[0] === id)?.[1]).filter(Boolean).map(norm).sort().join('|');
+  const on = sel === nextPair.map(norm).sort().join('|');
+  nextBtn.setAttribute('aria-pressed', String(on));
+  nextBtn.title = on ? 'Preme para volver a só ' + nextBtn.dataset.team : 'Preme para seleccionar os dous equipos';
+}
+// Obre o tanca la targeta de la jornada, que mostra les projeccions dels seus partits
+function toggleNextCard(open) {
+  if (!nextCard) return;
+  for (const w of nextCard.querySelectorAll('li .prob')) w.style.display = open ? 'flex' : 'none';
+  if (nextCard.hasAttribute('aria-expanded')) nextCard.setAttribute('aria-expanded', String(open));
+}
+nextBtn.addEventListener('click', () => {
+  if (!nextPair) return;
+  const pressed = nextBtn.getAttribute('aria-pressed') === 'true';
+  const want = pressed ? new Set([norm(nextBtn.dataset.team)]) : new Set(nextPair.map(norm));
+  const inputs = teams.querySelectorAll('input');
+  if (!inputs.length) return;
+  chosen.clear();
+  inputs.forEach(inp => {
+    const on = want.has(norm(inp.nextElementSibling.textContent));
+    inp.checked = on;
+    if (on) chosen.add(inp.value);
+  });
+  repaint();
+  filters.dispatchEvent(new Event('change', { bubbles: true }));
+  toggleNextCard(!pressed);
+});
+filters.addEventListener('change', syncNextMatch);
+for (const id of ['btn-ff', 'btn-marrec', 'btn-all']) el(id)?.addEventListener('click', () => setTimeout(syncNextMatch, 0));
+renderNextMatch();
+
+// Interactive SVG tooltip
+const tooltip = el('chart-tooltip');
+document.addEventListener('pointerover', e => {
+  const pt = e.target.closest('.point');
+  if (pt && pt.dataset.tip) {
+    tooltip.textContent = pt.dataset.tip;
+    tooltip.classList.add('visible');
+  }
+});
+document.addEventListener('pointermove', e => {
+  if (tooltip.classList.contains('visible')) {
+    tooltip.style.left = e.clientX + 'px';
+    tooltip.style.top = e.clientY + 'px';
+  }
+});
+document.addEventListener('pointerout', e => {
+  if (e.target.closest('.point')) tooltip.classList.remove('visible');
+});
+
+window.addEventListener('dataBindingKeyChanged',event=>{const key=event.detail?.key;if(sources.has(key))refresh([key]);});
+refresh([...sources.keys()]);
+})();
+</script>
+
+<script>
+(()=>{const q=s=>document.querySelectorAll(s);
+function sel(){return new Set([...q('#teams input:checked')].map(i=>i.nextElementSibling.textContent));}
+function mark(){const S=sel();
+ q('[data-t]').forEach(n=>n.classList.toggle('sel',S.has(n.dataset.t)));
+ q('.team-select').forEach(i=>{i.checked=S.has(i.value);});
+ const allBox=document.getElementById('select-all-teams');
+ if(allBox){const boxes=[...q('.team-select')];const n=boxes.filter(i=>i.checked).length;allBox.checked=n>0&&n===boxes.length;allBox.indeterminate=n>0&&n<boxes.length;}
+}
+q('.team-select').forEach(i=>i.addEventListener('change',()=>{
+ const pill=[...q('#teams input')].find(p=>p.nextElementSibling.textContent===i.value);
+ if(pill){pill.checked=i.checked;pill.dispatchEvent(new Event('change',{bubbles:true}));}
+}));
+q('section[aria-labelledby="cl-t"] [data-t]').forEach(n=>{
+ n.style.cursor='pointer';n.title='Preme para seleccionar ou deseleccionar o equipo';
+ n.addEventListener('click',()=>{
+  const box=[...q('.team-select')].find(i=>i.value===n.dataset.t);
+  if(box){box.checked=!box.checked;box.dispatchEvent(new Event('change',{bubbles:true}));}
+ });
+});
+document.getElementById('select-all-teams')?.addEventListener('change',e=>{
+ const want=e.target.checked;
+ q('.team-select').forEach(i=>{if(i.checked!==want){i.checked=want;i.dispatchEvent(new Event('change',{bubbles:true}));}});
+});
+document.getElementById('filters').addEventListener('change',()=>setTimeout(mark,0));
+document.getElementById('btn-ff').addEventListener('click',()=>setTimeout(mark,0));
+document.getElementById('btn-all').addEventListener('click',()=>setTimeout(mark,0));
+new MutationObserver(mark).observe(document.getElementById('teams'),{childList:true});
+mark();})();
+</script>
+
+<script>
+(()=>{
+ const tbody=document.getElementById('averages-body');
+ const nf=new Intl.NumberFormat('gl-ES',{maximumFractionDigits:0});
+ const pf2=new Intl.NumberFormat('gl-ES',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const data=Object.values(DADES).map(x=>JSON.parse(x)).flatMap(round=>round.slice(1));
+ function update(){
+  const selected=[...document.querySelectorAll('#teams input:checked')].map(x=>x.nextElementSibling?.textContent?.trim()).filter(Boolean);
+  const summary=selected.map(name=>{
+   const rows=data.filter(r=>r[0]===name && r[10]!=='' && r[11]!=='' && Number.isFinite(Number(r[10])) && Number.isFinite(Number(r[11])));
+   return {name,count:rows.length,hat:rows.length?rows.reduce((sum,r)=>sum+Number(r[10]),0)/rows.length:0,ps:rows.length?rows.reduce((sum,r)=>sum+Number(r[11]),0)/rows.length:0};
+  }).filter(r=>r.count).sort((a,b)=>b.hat-a.hat || b.ps-a.ps || a.name.localeCompare(b.name,'gl'));
+  tbody.replaceChildren();
+  for(const r of summary){
+   const tr=document.createElement('tr');
+   [r.name,r.count,nf.format(r.hat),pf2.format(r.ps)].forEach((value,i)=>{
+    const td=document.createElement('td');td.textContent=value;
+    if(i===0){td.style.textAlign='left';td.style.fontWeight='700';}
+    if(i===2){td.style.fontWeight='700';td.style.color='var(--accent-dark)';}
+    tr.append(td);
+   });tbody.append(tr);
+  }
+  if(!summary.length){const tr=document.createElement('tr');const td=document.createElement('td');td.colSpan=7;td.textContent='Selecciona un equipo para ver as medias.';td.style.textAlign='left';tr.append(td);tbody.append(tr);}
+ }
+ document.getElementById('filters').addEventListener('change',update);
+ document.getElementById('btn-ff').addEventListener('click',()=>setTimeout(update,0));
+ document.getElementById('btn-all').addEventListener('click',()=>setTimeout(update,0));
+ new MutationObserver(update).observe(document.getElementById('teams'),{childList:true,subtree:true});
+ update();
+})();
+</script>
+
+<script>
+(() => {
+'use strict';
+const nf = new Intl.NumberFormat('gl-ES', {maximumFractionDigits: 0});
+const pf = new Intl.NumberFormat('gl-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const byRound = new Map();
+for (const [key, raw] of Object.entries(DADES)) {
+  const m = /^jornada(\d+)$/.exec(key);
+  if (!m) continue;
+  try {
+    const rows = JSON.parse(raw);
+    const teams = new Map();
+    for (const r of rows.slice(1)) teams.set(String(r[0]).trim().toLocaleLowerCase('gl-ES'), r);
+    byRound.set(Number(m[1]), teams);
+  } catch {}
+}
+let open = null;
+function close(card) {
+  if (!card) return;
+  card.classList.remove('selected');
+  card.setAttribute('aria-expanded', 'false');
+  card.querySelector('.jor-stats')?.remove();
+  if (open === card) open = null;
+}
+
+const T_TLI = [0,0.002,0.004,0.002,0.015,0.026,0.042,0.037,0.075,0.075,0.088,0.107,0.119,0.145,0.160,0.178,0.175,0.213,0.231,0.262,0.276,0.316,0.394,0.455,0.541,0.589,0.630,0.672,0.682,0.685,0.728,0.729,0.765,0.781,0.776,0.793,0.841,0.824,0.859,0.839,0.906,0.912,0.929,0.930,0.959,0.896,0.891,0.926,0.875,0.889,0.928];
+function convTli(tliAtac, tliDefensaRival) {
+  const f = tliAtac - tliDefensaRival;
+  const g = Math.floor(f);
+  const h = Math.floor(g - (g - f) * 2);
+  const clamp = d => Math.max(-23, Math.min(27, d));
+  return (T_TLI[clamp(g) + 23] + T_TLI[clamp(h) + 23]) / 2;
+}
+function quotaAtac(a, d) {
+  const A = 0.867 * Math.pow(Math.max(a - 1.364, 0), 3.118);
+  const D = Math.pow(Math.max(d - 1.364, 0), 3.118);
+  return A + D ? A / (A + D) : 0;
+}
+// row: [Equip, ID equip, ID partit, Mig camp, Defensa dreta, Defensa central, Defensa esquerra,
+//       Atac dret, Atac central, Atac esquerre, Hatstats, Pstats, Defensa Hatstats, Mig camp Hatstats,
+//       Atac Hatstats, TLI defensa, TLI atac]
+function probabilitats(local, visitant) {
+  if (local.length < 17 || visitant.length < 17) return null;
+  const pA = Math.pow(local[3] - 0.75, 3) / (Math.pow(local[3] - 0.75, 3) + Math.pow(visitant[3] - 0.75, 3));
+  const xg = (equip, rival, ocasions) => ocasions * (
+    0.256 * quotaAtac(equip[7], rival[6]) +
+    0.362 * quotaAtac(equip[8], rival[5]) +
+    0.256 * quotaAtac(equip[9], rival[4]) +
+    0.126 * convTli(equip[16], rival[15]));
+  const xgLocal = xg(local, visitant, 10 * pA);
+  const xgVisitant = xg(visitant, local, 10 * (1 - pA));
+  const poisson = x => Array.from({length: 31}, (_, g) => {
+    let factorial = 1;
+    for (let i = 2; i <= g; i++) factorial *= i;
+    return Math.pow(x, g) * Math.exp(-x) / factorial;
+  });
+  const pLocal = poisson(xgLocal), pVisitant = poisson(xgVisitant);
+  let victoriaLocal = 0, empat = 0;
+  for (let i = 0; i <= 30; i++) for (let j = 0; j <= 30; j++) {
+    if (i > j) victoriaLocal += pLocal[i] * pVisitant[j];
+    if (i === j) empat += pLocal[i] * pVisitant[j];
+  }
+  return {xgLocal, xgVisitant, victoriaLocal, empat, victoriaVisitant: 1 - victoriaLocal - empat};
+}
+window.__probabilitats = probabilitats;
+function probRow(local, visitant, precomputed) {
+  const p = precomputed || probabilitats(local, visitant);
+  if (!p) return null;
+  const pct = v => (v * 100).toLocaleString('gl-ES', {minimumFractionDigits: 1, maximumFractionDigits: 1}) + '%';
+  const xgFmt = v => v.toLocaleString('gl-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  const wrap = document.createElement('div');
+  wrap.className = 'prob';
+  const line = document.createElement('div');
+  line.innerHTML = `Probabilidades: <strong>1</strong> ${pct(p.victoriaLocal)} · <strong>X</strong> ${pct(p.empat)} · <strong>2</strong> ${pct(p.victoriaVisitant)}`;
+  const bar = document.createElement('div');
+  bar.className = 'prob-bar';
+  bar.setAttribute('aria-hidden', 'true');
+  for (const [cls, v] of [['p1', p.victoriaLocal], ['px', p.empat], ['p2', p.victoriaVisitant]]) {
+    const seg = document.createElement('span');
+    seg.className = cls;
+    seg.style.width = (v * 100) + '%';
+    bar.append(seg);
+  }
+  wrap.append(line, bar);
+  return wrap;
+}
+function statsRow(name, row, goals, xg) {
+  const wrap = document.createElement('div');
+  const line = document.createElement('div');
+  line.className = 'row';
+  const team = document.createElement('span');
+  team.className = 'team';
+  team.textContent = name;
+  if (goals !== null && goals !== undefined) {
+    const badge = document.createElement('span');
+    badge.className = 'goals';
+    badge.textContent = goals;
+    badge.title = 'Goles marcados';
+    team.append(badge);
+  }
+  if (xg !== null && xg !== undefined) {
+    const xgSpan = document.createElement('span');
+    xgSpan.className = 'xg';
+    xgSpan.textContent = `(xG ${xg.toLocaleString('gl-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2})})`;
+    team.append(xgSpan);
+  }
+  const vals = document.createElement('span');
+  vals.className = 'vals';
+  vals.innerHTML = `HatStats <strong>${nf.format(row[10])}</strong> · PStats <strong>${pf.format(row[11])}</strong>`;
+  line.append(team, vals);
+  const sectors = document.createElement('div');
+  sectors.className = 'sectors';
+  sectors.textContent = `Defensa ${nf.format(row[12])} · Centro do campo ${nf.format(row[13])} · Ataque ${nf.format(row[14])}`;
+  wrap.append(line, sectors);
+  return wrap;
+}
+for (const card of document.querySelectorAll('.cal .jor.done')) {
+  const title = card.querySelector('h3')?.textContent || '';
+  const m = /Xornada\s+(\d+)/.exec(title);
+  if (!m) continue;
+  const round = Number(m[1]);
+  const teams = byRound.get(round);
+  if (!teams) continue;
+  card.dataset.jornada = round;
+  card.tabIndex = 0;
+  card.setAttribute('role', 'button');
+  card.setAttribute('aria-expanded', 'false');
+  card.setAttribute('aria-label', `Xornada ${round}: preme para ver HatStats, PStats e probabilidades`);
+  card.title = 'Preme para ver HatStats, PStats e probabilidades';
+  const toggle = () => {
+    if (open === card) { close(card); return; }
+    close(open);
+    const panel = document.createElement('div');
+    panel.className = 'jor-stats';
+    panel.setAttribute('role', 'region');
+    panel.setAttribute('aria-label', `HatStats, PStats e probabilidades da Xornada ${round}`);
+    const h = document.createElement('h4');
+    h.textContent = 'HatStats, PStats e probabilidades';
+    panel.append(h);
+    for (const li of card.querySelectorAll('li')) {
+      const names = [...li.querySelectorAll('[data-t]')].map(n => n.dataset.t);
+      if (names.length !== 2) continue;
+      const match = document.createElement('div');
+      match.className = 'match';
+      const score = /^(\d+)\s*[–-]\s*(\d+)$/.exec(li.querySelector('b')?.textContent.trim() || '');
+      const rows = names.map(name => teams.get(name.trim().toLocaleLowerCase('gl-ES')));
+      const p = rows[0] && rows[1] ? probabilitats(rows[0], rows[1]) : null;
+      names.forEach((name, i) => {
+        if (rows[i]) match.append(statsRow(name, rows[i], score ? score[i + 1] : null, p ? (i === 0 ? p.xgLocal : p.xgVisitant) : null));
+      });
+      if (p) { const pr = probRow(rows[0], rows[1], p); if (pr) match.append(pr); }
+      if (match.children.length) panel.append(match);
+    }
+    card.append(panel);
+    card.classList.add('selected');
+    card.setAttribute('aria-expanded', 'true');
+    open = card;
+  };
+  card.addEventListener('click', toggle);
+  card.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+  });
+}
+})();
+</script>
+<script>
+(() => {
+  const prob = window.__probabilitats;
+  if (!prob) return;
+  const fmt2 = v => v.toLocaleString('gl-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  const fmt1 = v => v.toLocaleString('gl-ES', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+  const punts = new Map();
+  const ensure = n => { if (!punts.has(n)) punts.set(n, {pts: 0, xpts: 0}); return punts.get(n); };
+  for (const li of document.querySelectorAll('.cal .jor.done li')) {
+    const names = [...li.querySelectorAll('[data-t]')].map(n => n.dataset.t);
+    const score = /^(\d+)\s*[–-]\s*(\d+)$/.exec(li.querySelector('b')?.textContent.trim() || '');
+    if (names.length !== 2 || !score) continue;
+    const gh = +score[1], ga = +score[2];
+    if (gh > ga) ensure(names[0]).pts += 3;
+    else if (gh < ga) ensure(names[1]).pts += 3;
+    else { ensure(names[0]).pts++; ensure(names[1]).pts++; }
+  }
+  for (const [key, raw] of Object.entries(DADES)) {
+    if (!/^jornada\d+$/.test(key)) continue;
+    let rows;
+    try { rows = JSON.parse(raw).slice(1); } catch { continue; }
+    const byMatch = new Map();
+    for (const r of rows) { if (!byMatch.has(r[2])) byMatch.set(r[2], []); byMatch.get(r[2]).push(r); }
+    for (const pair of byMatch.values()) {
+      if (pair.length !== 2) continue;
+      const p = prob(pair[0], pair[1]);
+      if (!p) continue;
+      ensure(pair[0][0]).xpts += 3 * p.victoriaLocal + p.empat;
+      ensure(pair[1][0]).xpts += 3 * p.victoriaVisitant + p.empat;
+    }
+  }
+  const tbody = document.getElementById('averages-body');
+  if (!tbody) return;
+  function decorate() {
+    for (const tr of tbody.querySelectorAll('tr')) {
+      if (tr.querySelector('.xpts-cell')) continue;
+      const d = punts.get(tr.children[0]?.textContent.trim());
+      if (!d) continue;
+      const dif = d.pts - d.xpts;
+      const c1 = document.createElement('td'); c1.className = 'xpts-cell'; c1.textContent = d.pts;
+      const c2 = document.createElement('td'); c2.textContent = fmt1(d.xpts);
+      const c3 = document.createElement('td'); c3.className = dif >= 0 ? 'dg-pos' : 'dg-neg';
+      c3.textContent = (dif >= 0 ? '+' : '−') + fmt2(Math.abs(dif));
+      tr.append(c1, c2, c3);
+    }
+  }
+  new MutationObserver(decorate).observe(tbody, {childList: true});
+  decorate();
+})();
+</script>
+<script>
+(() => {
+  const table = document.querySelector('#averages table');
+  const tbody = document.getElementById('averages-body');
+  if (!table || !tbody) return;
+  const style = document.createElement('style');
+  style.textContent = '#averages thead th.sortable{cursor:pointer;user-select:none} #averages thead th.sortable:hover{color:var(--accent-dark)} #averages .sort-ind{font-size:0.7em;margin-left:4px}';
+  document.head.append(style);
+  const headers = [...table.querySelectorAll('thead th')];
+  let sortCol = 2, sortDir = -1; // per defecte: HatStats descendent
+  const val = (tr, i) => {
+    const t = (tr.children[i]?.textContent || '').trim().replace('−', '-').replace('+', '').replace(',', '.');
+    const n = parseFloat(t);
+    return Number.isFinite(n) ? n : -Infinity;
+  };
+  function applySort() {
+    const rows = [...tbody.querySelectorAll('tr')].filter(tr => tr.children.length >= 7);
+    if (rows.length < 2) return;
+    const sorted = [...rows].sort((a, b) => sortDir * (val(a, sortCol) - val(b, sortCol)) ||
+      a.children[0].textContent.trim().localeCompare(b.children[0].textContent.trim(), 'gl'));
+    if (sorted.every((tr, i) => tr === rows[i])) return;
+    for (const tr of sorted) tbody.append(tr);
+  }
+  function markHeaders() {
+    headers.forEach((th, i) => {
+      th.querySelector('.sort-ind')?.remove();
+      th.removeAttribute('aria-sort');
+      if (i === sortCol) {
+        const s = document.createElement('span');
+        s.className = 'sort-ind';
+        s.textContent = sortDir === -1 ? '▼' : '▲';
+        th.append(s);
+        th.setAttribute('aria-sort', sortDir === -1 ? 'descending' : 'ascending');
+      }
+    });
+  }
+  headers.forEach((th, i) => {
+    if (i < 2) return;
+    th.classList.add('sortable');
+    th.title = 'Preme para ordenar por este concepto';
+    th.tabIndex = 0;
+    const activate = () => {
+      if (sortCol === i) sortDir = -sortDir;
+      else { sortCol = i; sortDir = -1; }
+      markHeaders();
+      applySort();
+    };
+    th.addEventListener('click', activate);
+    th.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); }
+    });
+  });
+  new MutationObserver(() => { markHeaders(); applySort(); }).observe(tbody, {childList: true});
+  markHeaders();
+})();
+</script>
+<script>
+(() => {
+  const prob = window.__probabilitats;
+  if (!prob || typeof DADES === 'undefined') return;
+  const style = document.createElement('style');
+  style.textContent = '.jor:not(.done){cursor:pointer} .jor li .prob{grid-column:1/-1;margin-top:2px} ' +
+    '.jor li .prob-bar{display:flex;height:8px;border-radius:999px;overflow:hidden;background:var(--surface-alt);border:1px solid var(--border)} ' +
+    '.jor li .prob-bar span{display:block;height:100%} .jor li .prob-bar .p1{background:#1f9bd8} ' +
+    '.jor li .prob-bar .px{background:#cbd5e1} .jor li .prob-bar .p2{background:#d93a36} ' +
+    '.jor li .prob{position:relative;align-items:center;gap:8px} .prob .xg{font-weight:800;font-size:0.82rem;font-variant-numeric:tabular-nums;min-width:34px} .prob .xg-home{color:#1f9bd8;text-align:right} .prob .xg-away{color:#d93a36} .jor li .prob-bar{flex:1} .prob-tip{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);' +
+    'background:#ffffff;border:1px solid var(--border);border-radius:8px;box-shadow:0 4px 14px rgba(15,23,42,.18);' +
+    'padding:5px 9px;font-size:0.82rem;color:var(--ink);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s;z-index:5} ' +
+    '.jor li .prob:hover .prob-tip{opacity:1} ' +
+    '.prob-tip .sq{display:inline-block;min-width:16px;text-align:center;padding:0 3px;border-radius:4px;font-weight:800;margin-right:4px} ' +
+    '.prob-tip .sq1{background:#1f9bd8;color:#ffffff} .prob-tip .sqx{background:#cbd5e1;color:#334155} .prob-tip .sq2{background:#d93a36;color:#ffffff}';
+  document.head.append(style);
+  const cols = [3, 4, 5, 6, 7, 8, 9, 15, 16];
+  const sums = new Map();
+  for (const [key, raw] of Object.entries(DADES)) {
+    if (!/^jornada\d+$/.test(key)) continue;
+    let rows;
+    try { rows = JSON.parse(raw).slice(1); } catch { continue; }
+    for (let i = 0; i + 1 < rows.length; i += 2) {
+      // Les files van per parelles: local, visitant. El MC del local ja porta
+      // el bonus de casa (+19,892%); el neutralitzem per fer el promig.
+      for (const [venue, r] of [['home', rows[i]], ['away', rows[i + 1]]]) {
+        if (r.length < 17) continue;
+        const name = String(r[0]).trim();
+        if (!sums.has(name)) sums.set(name, {n: 0, v: cols.map(() => 0)});
+        const s = sums.get(name);
+        s.n++;
+        cols.forEach((c, k) => {
+          let v = Number(r[c]) || 0;
+          if (c === 3 && venue === 'home') v = ((4 * v - 3) / 1.19892 + 3) / 4;
+          s.v[k] += v;
+        });
+      }
+    }
+  }
+  const avgRow = (name, isHome) => {
+    const s = sums.get(name);
+    if (!s || !s.n) return null;
+    const row = new Array(17).fill(0);
+    cols.forEach((c, i) => { row[c] = s.v[i] / s.n; });
+    // Reapliquem el bonus de casa al MC de l'equip local.
+    if (isHome) row[3] = ((4 * row[3] - 3) * 1.19892 + 3) / 4;
+    return row;
+  };
+  const pct = v => (v * 100).toLocaleString('gl-ES', {minimumFractionDigits: 1, maximumFractionDigits: 1}) + '%';
+  for (const li of document.querySelectorAll('.cal .jor:not(.done) li')) {
+    const names = [...li.querySelectorAll('[data-t]')].map(n => n.dataset.t);
+    if (names.length !== 2) continue;
+    const local = avgRow(names[0], true), visitant = avgRow(names[1], false);
+    if (!local || !visitant) continue;
+    const p = prob(local, visitant);
+    if (!p) continue;
+    const wrap = document.createElement('div');
+    wrap.className = 'prob';
+    wrap.style.display = 'none';
+    wrap.setAttribute('aria-label', `Previsión segundo as medias: 1: ${Math.round(p.victoriaLocal * 100)}%, X: ${Math.round(p.empat * 100)}%, 2: ${Math.round(p.victoriaVisitant * 100)}%`);
+    const tip = document.createElement('div');
+    tip.className = 'prob-tip';
+    tip.setAttribute('aria-hidden', 'true');
+    tip.innerHTML = `<span class="sq sq1">1</span>${Math.round(p.victoriaLocal * 100)}%&nbsp;&nbsp;` +
+      `<span class="sq sqx">X</span>${Math.round(p.empat * 100)}%&nbsp;&nbsp;` +
+      `<span class="sq sq2">2</span>${Math.round(p.victoriaVisitant * 100)}%`;
+    const bar = document.createElement('div');
+    bar.className = 'prob-bar';
+    bar.setAttribute('aria-hidden', 'true');
+    for (const [cls, v] of [['p1', p.victoriaLocal], ['px', p.empat], ['p2', p.victoriaVisitant]]) {
+      const seg = document.createElement('span');
+      seg.className = cls;
+      seg.style.width = (v * 100) + '%';
+      bar.append(seg);
+    }
+    const xgHome = document.createElement('span');
+    xgHome.className = 'xg xg-home';
+    xgHome.textContent = p.xgLocal.toLocaleString('gl-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    const xgAway = document.createElement('span');
+    xgAway.className = 'xg xg-away';
+    xgAway.textContent = p.xgVisitant.toLocaleString('gl-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    wrap.append(xgHome, bar, xgAway, tip);
+    li.append(wrap);
+  }
+  for (const card of document.querySelectorAll('.cal .jor:not(.done)')) {
+    const wraps = [...card.querySelectorAll('li .prob')];
+    if (!wraps.length) continue;
+    card.title = 'Preme para ver as previsións segundo as medias';
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-expanded', 'false');
+    const toggle = () => {
+      const show = wraps.some(w => w.style.display === 'none');
+      for (const w of wraps) w.style.display = show ? 'flex' : 'none';
+      card.setAttribute('aria-expanded', String(show));
+    };
+    card.addEventListener('click', toggle);
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
+  }
+})();
+</script>
+<script>
+(() => {
+  const prob = window.__probabilitats;
+  if (!prob || typeof DADES === 'undefined') return;
+  const calSection = document.querySelector('section[aria-labelledby="ca-t"]');
+  const classifBody = document.querySelector('section[aria-labelledby="cl-t"] tbody');
+  if (!calSection || !classifBody) return;
+  const cols = [3, 4, 5, 6, 7, 8, 9, 15, 16];
+  const sums = new Map();
+  for (const [key, raw] of Object.entries(DADES)) {
+    if (!/^jornada\d+$/.test(key)) continue;
+    let rows;
+    try { rows = JSON.parse(raw).slice(1); } catch { continue; }
+    for (let i = 0; i + 1 < rows.length; i += 2) {
+      for (const [venue, r] of [['home', rows[i]], ['away', rows[i + 1]]]) {
+        if (r.length < 17) continue;
+        const name = String(r[0]).trim();
+        if (!sums.has(name)) sums.set(name, {n: 0, v: cols.map(() => 0)});
+        const s = sums.get(name);
+        s.n++;
+        cols.forEach((c, k) => {
+          let v = Number(r[c]) || 0;
+          if (c === 3 && venue === 'home') v = ((4 * v - 3) / 1.19892 + 3) / 4;
+          s.v[k] += v;
+        });
+      }
+    }
+  }
+  const avgRow = (name, isHome) => {
+    const s = sums.get(name);
+    if (!s || !s.n) return null;
+    const row = new Array(17).fill(0);
+    cols.forEach((c, i) => { row[c] = s.v[i] / s.n; });
+    if (isHome) row[3] = ((4 * row[3] - 3) * 1.19892 + 3) / 4;
+    return row;
+  };
+  const table = new Map();
+  for (const tr of classifBody.querySelectorAll('tr')) {
+    const name = tr.children[2]?.textContent.trim();
+    if (!name) continue;
+    table.set(name, {
+      name,
+      own: !!tr.querySelector('.team-select')?.checked,
+      pts: Number(tr.children[10]?.textContent) || 0,
+      gf: Number(tr.children[7]?.textContent) || 0,
+      gc: Number(tr.children[8]?.textContent) || 0,
+      xpts: 0, xgf: 0, xgc: 0
+    });
+  }
+  let remaining = 0;
+  for (const li of document.querySelectorAll('.cal .jor:not(.done) li')) {
+    const names = [...li.querySelectorAll('[data-t]')].map(n => n.dataset.t);
+    if (names.length !== 2) continue;
+    const local = avgRow(names[0], true), visitant = avgRow(names[1], false);
+    const home = table.get(names[0]), away = table.get(names[1]);
+    if (!local || !visitant || !home || !away) continue;
+    const p = prob(local, visitant);
+    if (!p) continue;
+    remaining++;
+    home.xpts += 3 * p.victoriaLocal + p.empat;
+    away.xpts += 3 * p.victoriaVisitant + p.empat;
+    home.xgf += p.xgLocal; home.xgc += p.xgVisitant;
+    away.xgf += p.xgVisitant; away.xgc += p.xgLocal;
+  }
+  if (!remaining || !table.size) return;
+  const rows = [...table.values()].map(t => ({
+    ...t,
+    finalPts: t.pts + t.xpts,
+    finalGf: t.gf + t.xgf,
+    finalGc: t.gc + t.xgc
+  })).sort((a, b) => b.finalPts - a.finalPts ||
+    (b.finalGf - b.finalGc) - (a.finalGf - a.finalGc) ||
+    b.finalGf - a.finalGf ||
+    a.name.localeCompare(b.name, 'gl'));
+  const fmt1 = v => v.toLocaleString('gl-ES', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+  const section = document.createElement('section');
+  section.className = 'card scroll';
+  section.setAttribute('aria-labelledby', 'proj-title');
+  const head = document.createElement('div');
+  head.className = 'sec-head';
+  const h2 = document.createElement('h2');
+  h2.id = 'proj-title';
+  h2.textContent = '🔮 Clasificación final proxectada';
+  const sub = document.createElement('p');
+  sub.textContent = 'Puntos actuais máis os puntos esperados dos partidos restantes segundo a previsión por medias (centro do campo neutralizado co bonus de casa); GF e GC proxectados co xG';
+  head.append(h2, sub);
+  const tbl = document.createElement('table');
+  tbl.innerHTML = '<thead><tr><th scope="col" style="text-align:center">Pos.</th><th scope="col">Equipo</th>' +
+    '<th scope="col">Puntos actuais</th><th scope="col">Puntos restantes</th><th scope="col">Puntos finais</th>' +
+    '<th scope="col">GF</th><th scope="col">GC</th><th scope="col">DG</th></tr></thead>';
+  const tbody = document.createElement('tbody');
+  rows.forEach((t, i) => {
+    const tr = document.createElement('tr');
+    const dg = Math.round(t.finalGf) - Math.round(t.finalGc);
+    const cells = [
+      `<span class="pos-badge${i < 3 ? ' pos-' + (i + 1) : ''}">${i + 1}</span>`,
+      null,
+      String(t.pts),
+      fmt1(t.xpts),
+      fmt1(t.finalPts),
+      String(Math.round(t.finalGf)),
+      String(Math.round(t.finalGc)),
+      (dg > 0 ? '+' : '') + dg
+    ];
+    cells.forEach((value, k) => {
+      const td = document.createElement(k === 4 ? 'th' : 'td');
+      if (k === 4) { td.scope = 'row'; td.className = 'pts-cell'; td.style.textAlign = 'right'; }
+      if (k === 1) {
+        const span = document.createElement('span');
+        span.dataset.t = t.name;
+        span.textContent = t.name;
+        if (t.own) { span.style.fontWeight = '800'; span.style.color = 'var(--accent-dark)'; }
+        td.append(span);
+      } else if (k === 0) {
+        td.style.textAlign = 'center';
+        td.innerHTML = value;
+      } else {
+        if (k === 7) td.className = dg > 0 ? 'dg-pos' : (dg < 0 ? 'dg-neg' : '');
+        td.textContent = value;
+      }
+      tr.append(td);
+    });
+    tbody.append(tr);
+  });
+  tbl.append(tbody);
+  section.append(head, tbl);
+  calSection.after(section);
+})();
+</script>
+</body>
+</html>
